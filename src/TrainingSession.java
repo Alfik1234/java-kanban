@@ -14,15 +14,25 @@ public class TrainingSession {
         this.timeOfDay = timeOfDay;
     }
 
-    // Исправленный второй конструктор (Вариант 2)
     public TrainingSession(DayOfWeek day, TimeOfDay time, Group group, Coach coach) {
         this(group, coach, day, time);
     }
 
-    public Group getGroup() { return group; }
-    public Coach getCoach() { return coach; }
-    public DayOfWeek getDayOfWeek() { return dayOfWeek; }
-    public TimeOfDay getTimeOfDay() { return timeOfDay; }
+    public Group getGroup() {
+        return group;
+    }
+
+    public Coach getCoach() {
+        return coach;
+    }
+
+    public DayOfWeek getDayOfWeek() {
+        return dayOfWeek;
+    }
+
+    public TimeOfDay getTimeOfDay() {
+        return timeOfDay;
+    }
 
     @Override
     public String toString() {
