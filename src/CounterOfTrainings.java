@@ -19,7 +19,6 @@ public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
 
     @Override
     public int compareTo(CounterOfTrainings other) {
-        // Сортировка по убыванию: больше count → раньше в списке
         return Integer.compare(other.count, this.count);
     }
 
