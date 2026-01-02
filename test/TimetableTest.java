@@ -47,24 +47,20 @@ public class TimetableTest {
         timetable.addNewTrainingSession(thursdayChildTrainingSession);
         timetable.addNewTrainingSession(saturdayChildTrainingSession);
 
-        // Понедельник: 1 занятие
         List<TrainingSession> mondaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
         assertEquals(1, mondaySessions.size());
 
-        // Четверг: 2 занятия (13:00 и 20:00)
         List<TrainingSession> thursdaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
         assertEquals(2, thursdaySessions.size());
         assertEquals(thursdayChildTrainingSession, thursdaySessions.get(0)); // 13:00
         assertEquals(thursdayAdultTrainingSession, thursdaySessions.get(1)); // 20:00
 
-        // Вторник: нет занятий
         List<TrainingSession> tuesdaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
         assertTrue(tuesdaySessions.isEmpty());
     }
 
     @Test
     void testGetTrainingSessionsForDayAndTime() {
-        // 1. Подготовка тестовых данных
         Timetable timetable = new Timetable();
 
         Group group = new Group("Акробатика для детей", Age.CHILD, 60);
@@ -75,8 +71,8 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        List<TrainingSession> foundAtCorrectTime = timetable.getTrainingSessionsForDayAndTime(
-                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        List<TrainingSession> foundAtCorrectTime = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY,
+                new TimeOfDay(13, 0));
 
 
         assertEquals(1, foundAtCorrectTime.size(),
@@ -84,7 +80,6 @@ public class TimetableTest {
         assertEquals(singleTrainingSession, foundAtCorrectTime.getFirst(),
                 "Найденная тренировка должна совпадать с добавленной");
 
-        // 4. Проверка: отсутствие тренировки в другое время
         List<TrainingSession> foundAtWrongTime = timetable.getTrainingSessionsForDayAndTime(
                 DayOfWeek.MONDAY, new TimeOfDay(14, 0));
 
@@ -104,7 +99,6 @@ public class TimetableTest {
         Timetable timetable = new Timetable();
         Coach coach = new Coach("Иванов", "Иван", "Иванович");
 
-        // Добавляем 3 тренировки одного тренера
         for (int i = 0; i < 3; i++) {
             timetable.addNewTrainingSession(new TrainingSession(
                     new Group("Группа " + i, Age.CHILD, 60),
@@ -126,7 +120,6 @@ public class TimetableTest {
         Coach coachB = new Coach("Б", "Б", "Б");
         Coach coachC = new Coach("В", "В", "В");
 
-        // Тренер A: 4 тренировки
         for (int i = 0; i < 4; i++) {
             timetable.addNewTrainingSession(new TrainingSession(
                     new Group("A" + i, Age.ADULT, 90),
@@ -134,7 +127,6 @@ public class TimetableTest {
             ));
         }
 
-        // Тренер B: 2 тренировки
         for (int i = 0; i < 2; i++) {
             timetable.addNewTrainingSession(new TrainingSession(
                     new Group("B" + i, Age.CHILD, 60),
@@ -142,7 +134,6 @@ public class TimetableTest {
             ));
         }
 
-        // Тренер C: 1 тренировка
         timetable.addNewTrainingSession(new TrainingSession(
                 new Group("C0", Age.ADULT, 90),
                 coachC, DayOfWeek.WEDNESDAY, new TimeOfDay(12, 0)
